@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ specialty.name }}{% endblock %}
+
+{% block content %}
+    <a class="back-link" href="{% url 'listSpecialties' %}"><span aria-hidden="true">&#8592;</span> Retour aux spécialités</a>
+    <section class="specialty-card detail-card" aria-labelledby="detail-title">
+    <div class="section-heading"><span class="icon-tile" aria-hidden="true">&#10010;</span><p class="eyebrow">LE RÉFÉRENTIEL MÉDICAL</p></div>
+    <p class="eyebrow">SPÉCIALITÉ MÉDICALE</p>
+    <h1 id="detail-title">{{ specialty.name }}</h1>
+    <dl class="detail-meta">
+        <div><dt>Identifiant</dt>
+        <dd>{{ specialty.pk }}</dd></div>
+        <div><dt>Créée le</dt>
+        <dd>{{ specialty.created_at|date:"d/m/Y H:i" }}</dd></div>
+        <div><dt>Modifiée le</dt>
+        <dd>{{ specialty.updated_at|date:"d/m/Y H:i" }}</dd></div>
+    </dl>
+    <div class="detail-actions">
+        <a class="button button-secondary" href="{% url 'listSpecialties' %}">Retour à la liste</a>
+        <a class="button button-primary" href="{% url 'updateSpecialty' specialty.pk %}">Modifier</a>
+        <a class="button button-danger-outline" href="{% url 'deleteSpecialty' specialty.pk %}" data-delete-specialty="{{ specialty.name }}">Supprimer</a>
+    </div>
+    </section>
+{% endblock %}

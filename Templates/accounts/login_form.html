@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion | Cabinet médical{% endblock %}
+{% block navigation %}<a class="nav-link" href="{% url 'listSpecialties' %}">Retour au répertoire <span aria-hidden="true">&#8599;</span></a>{% endblock %}
+
+{% block content %}
+<div class="login-layout">
+    <section class="login-welcome" aria-labelledby="welcome-title">
+        <p class="eyebrow">VOTRE ESPACE, VOTRE CABINET</p>
+        <h1 id="welcome-title">Heureux de<br>vous retrouver.<br><span>Prenez place.</span></h1>
+        <p class="login-intro">Retrouvez votre espace de gestion et les expertises qui font vivre votre cabinet.</p>
+        <div class="login-art" aria-hidden="true"><div class="hero-ring"></div><span class="hero-cross">&#10010;</span><span class="floating-tag tag-top">&#10022; &nbsp; Au cœur du soin</span><span class="floating-tag tag-bottom"><span class="status-dot"></span> &nbsp; Un cabinet bien organisé</span></div>
+        <div class="login-caption"><span class="icon-tile" aria-hidden="true">&#10022;</span><p><strong>Plus de clarté au quotidien.</strong>Un même espace pour retrouver et organiser vos spécialités médicales.</p></div>
+    </section>
+    <section class="specialty-card login-card" aria-labelledby="login-title">
+        <div class="section-heading"><span class="icon-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><div><p class="eyebrow">ESPACE DE GESTION</p><h2 id="login-title">Connexion</h2></div></div>
+        <p class="login-description">Connectez-vous avec les identifiants de votre compte.</p>
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+            {% if form.non_field_errors %}<div class="login-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="login-field"><label for="{{ form.username.id_for_label }}">Nom d’utilisateur</label>{{ form.username }}{{ form.username.errors }}</div>
+            <div class="login-field"><label for="{{ form.password.id_for_label }}">Mot de passe</label>{{ form.password }}{{ form.password.errors }}</div>
+            <button class="button button-primary login-submit" type="submit">Se connecter <span aria-hidden="true">&#8594;</span></button>
+        </form>
+        <p class="login-help">Besoin d’un accès ? Contactez l’administrateur de votre cabinet.</p>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Liste des spécialités{% endblock %}
+{% block content %}
+{% if user.is_authenticated %}
+<h1 class="welcome-title">Welcome, <span>{{ user.username }}</span></h1>
+{% endif %}
+<section class="directory-hero" aria-labelledby="directory-title"><div class="hero-copy"><p class="eyebrow">LE RÉFÉRENTIEL MÉDICAL</p><h1 id="directory-title">Les expertises qui font<br><span>grandir votre cabinet.</span></h1><p>Un espace pour organiser, explorer et enrichir vos spécialités médicales.</p><a class="button button-primary" href="{% url 'createSpecialty' %}"><span aria-hidden="true">&#65291;</span> Ajouter une spécialité</a></div><div class="hero-visual" aria-hidden="true"><div class="hero-ring"></div><span class="hero-cross">&#10010;</span><span class="floating-tag tag-top">&#10022; &nbsp; Expertise</span><span class="floating-tag tag-bottom"><span class="status-dot"></span> &nbsp; Au service du soin</span></div></section>
+<section class="directory-section" aria-labelledby="list-title">
+    <div class="directory-toolbar"><div><p class="eyebrow">VOTRE RÉPERTOIRE</p><h2 id="list-title">Liste des spécialités <span class="count-badge">{{ specialties|length }}</span></h2></div><div class="search-box" hidden id="search-box"><label class="sr-only" for="specialty-search">Rechercher une spécialité</label><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="specialty-search" type="search" placeholder="Rechercher une spécialité…" autocomplete="off"></div></div>
+    <p class="results-note" id="results-note" role="status" aria-live="polite">{{ specialties|length }} spécialité{{ specialties|length|pluralize }} dans votre répertoire</p>
+    <ul class="specialty-grid" id="specialty-grid">
+    {% for s in specialties %}
+        <li class="directory-card" data-specialty="{{ s.name }}"><div class="card-top"><span class="specialty-avatar" aria-hidden="true">{{ s.name|first|upper }}</span><span class="record-number">N° {{ s.pk|stringformat:"03d" }}</span></div><h3><a href="{% url 'detailsSpecialty' s.pk %}">{{ s.name }}</a></h3><p>Spécialité médicale</p><div class="card-bottom"><span>Ajoutée le {{ s.created_at|date:"d/m/Y" }}</span><span class="card-arrow" aria-hidden="true">&#8599;</span></div><div class="card-actions" aria-label="Actions pour {{ s.name }}"><a class="button button-secondary" href="{% url 'updateSpecialty' s.pk %}" aria-label="Modifier {{ s.name }}">Modifier</a><a class="button button-danger-outline" href="{% url 'deleteSpecialty' s.pk %}" aria-label="Supprimer {{ s.name }}" data-delete-specialty="{{ s.name }}">Supprimer</a></div></li>
+    {% empty %}
+        <li class="empty-state"><span class="icon-tile" aria-hidden="true">&#10010;</span><p class="eyebrow">TOUT COMMENCE ICI</p><h3>Votre première spécialité vous attend.</h3><p>Liste vide : ajoutez une spécialité pour construire le répertoire de votre cabinet.</p><a class="button button-primary" href="{% url 'createSpecialty' %}">Créer une spécialité <span aria-hidden="true">&#8594;</span></a></li>
+    {% endfor %}
+    </ul>
+    <div class="empty-state no-results" id="no-results" hidden><span class="icon-tile" aria-hidden="true">&#10010;</span><h3>Aucune spécialité trouvée</h3><p>Essayez un autre nom ou effacez votre recherche.</p><button class="button button-secondary" type="button" id="clear-search">Effacer la recherche</button></div>
+</section>
+<script src="{% static 'accounts/specialties.js' %}" defer></script>
+{% endblock %}

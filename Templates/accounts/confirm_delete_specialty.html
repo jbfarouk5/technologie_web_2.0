@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer une spécialité{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'listSpecialties' %}"><span aria-hidden="true">&#8592;</span> Retour aux spécialités</a>
+<section class="specialty-card detail-card delete-card" aria-labelledby="delete-title">
+    <div class="section-heading"><span class="icon-tile danger-tile" aria-hidden="true">!</span><p class="eyebrow">CONFIRMATION DE SUPPRESSION</p></div>
+    <h1 id="delete-title">Supprimer cette spécialité ?</h1>
+    <p class="delete-name">{{ specialty.name }}</p>
+    <p>Cette action est définitive. La spécialité sera retirée du répertoire et de ses associations avec les médecins. Les comptes des médecins seront conservés.</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        <div class="form-actions">
+            <a class="button button-secondary" href="{% url 'detailsSpecialty' specialty.pk %}">Annuler</a>
+            <button class="button button-danger" type="submit">Confirmer la suppression</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

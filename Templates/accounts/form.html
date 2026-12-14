@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_update %}Modifier une spécialité{% else %}Ajouter une spécialité{% endif %}{% endblock %}
+{% block content %}
+<a class="back-link" href="{% url 'listSpecialties' %}"><span aria-hidden="true">&#8592;</span> Retour aux spécialités</a>
+<div class="page-heading"><div><p class="eyebrow">LE RÉFÉRENTIEL MÉDICAL</p>{% if is_update %}<h1>Modifier une spécialité,<br><span>affiner votre répertoire.</span></h1><p class="page-description">Actualisez le nom de cette spécialité en conservant ses associations.</p>{% else %}<h1>Une nouvelle spécialité,<br><span>de nouvelles possibilités.</span></h1><p class="page-description">Enrichissez le répertoire de votre cabinet en quelques instants.</p>{% endif %}</div><span class="step-tag">01 <span>/ {% if is_update %}Modification{% else %}Création{% endif %}</span></span></div>
+<div class="form-layout">
+    <section class="specialty-card" aria-labelledby="specialty-title">
+        <div class="section-heading"><span class="icon-tile" aria-hidden="true">&#10010;</span><div><p class="eyebrow">{% if is_update %}MODIFIER LA SPÉCIALITÉ{% else %}NOUVELLE SPÉCIALITÉ{% endif %}</p><h2 id="specialty-title">Informations générales</h2></div></div>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            <label for="{{ form.name.id_for_label }}">Nom de la spécialité <span class="required-label">Obligatoire</span></label>
+            <p class="field-hint" id="name-hint">Utilisez un nom clair et complet, par exemple « Cardiologie ».</p>
+            {{ form.name }}
+            {{ form.name.errors }}
+            <p class="input-note">Ce nom sera affiché dans votre répertoire de spécialités.</p>
+            <div class="form-actions"><a class="button button-secondary" href="{% url 'listSpecialties' %}">Annuler</a><button class="button button-primary" type="submit">{% if is_update %}Enregistrer les modifications{% else %}Enregistrer la spécialité{% endif %} <span aria-hidden="true">&#8594;</span></button></div>
+        </form>
+    </section>
+    <aside class="guide-card" aria-labelledby="guide-title">
+        <div class="medical-art" aria-hidden="true"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-cross">&#10010;</span><span class="art-dot dot-one"></span><span class="art-dot dot-two"></span><span class="art-label">Au cœur du soin</span></div>
+        <p class="eyebrow">UN RÉPERTOIRE BIEN PENSÉ</p><h2 id="guide-title">Chaque spécialité<br>a sa place.</h2><p>Centralisez les domaines d’expertise de votre cabinet pour les retrouver facilement.</p>
+        <div class="guide-tip"><span aria-hidden="true">&#10022;</span><p><strong>Le bon réflexe</strong>Privilégiez un intitulé précis et vérifiez qu’il n’existe pas déjà dans la liste.</p></div>
+    </aside>
+</div>
+{% endblock %}

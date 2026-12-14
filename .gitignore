@@ -1,4 +1,3 @@
-@"
 # Virtual environment
 venv/
 .venv/
@@ -19,4 +18,3 @@ media/
 # IDE
 .vscode/
 .idea/
-"@ | Set-Content -Encoding utf8 .gitignore

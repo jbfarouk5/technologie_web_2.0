@@ -1,30 +1,51 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.forms import UserCreationForm
+from django.utils.decorators import method_decorator
+from django.views.decorators.debug import sensitive_post_parameters
 
-from .models import Doctor, Patient, Speciality, User
+from .models import Doctor, Patient, Specialty, User
 
 
-# =========================
-# DOCTOR ADMIN
-# =========================
+class AccountProfileAdmin(admin.ModelAdmin):
+    def get_fields(self, request, obj=None):
+        fields = super().get_fields(request, obj)
+        if obj is None:
+            return (*fields, 'password1', 'password2')
+        return fields
+
+    def get_form(self, request, obj=None, **kwargs):
+        if obj is None:
+            kwargs.setdefault('form', UserCreationForm)
+        return super().get_form(request, obj, **kwargs)
+
+    @method_decorator(sensitive_post_parameters('password1', 'password2'))
+    def add_view(self, request, form_url='', extra_context=None):
+        return super().add_view(request, form_url, extra_context)
+
+
 
 @admin.register(Doctor)
-class DoctorAdminPerso(admin.ModelAdmin):
+class DoctorAdminPerso(AccountProfileAdmin):
 
+    fields = (
+        'username', 'first_name', 'last_name', 'email',
+        'license_number', 'phone', 'specialties',
+    )
     list_display = (
         'id',
         'first_name',
         'last_name',
-        'lisence_number',
-        'phone_number',
+        'license_number',
+        'phone',
     )
 
-    list_filter = ('specialities',)
+    list_filter = ('specialties',)
 
     search_fields = (
         'first_name',
         'last_name',
-        'lisence_number',
+        'license_number',
     )
 
     list_per_page = 2
@@ -37,8 +58,12 @@ class DoctorAdminPerso(admin.ModelAdmin):
 # =========================
 
 @admin.register(Patient)
-class PatientAdminPerso(admin.ModelAdmin):
+class PatientAdminPerso(AccountProfileAdmin):
 
+    fields = (
+        'username', 'first_name', 'last_name', 'email',
+        'national_id', 'phone', 'birth_date',
+    )
     list_display = (
         'id',
         'first_name',
@@ -65,8 +90,8 @@ class PatientAdminPerso(admin.ModelAdmin):
 # SPECIALITY ADMIN
 # =========================
 
-@admin.register(Speciality)
-class SpecialityAdminPerso(admin.ModelAdmin):
+@admin.register(Specialty)
+class SpecialtyAdminPerso(admin.ModelAdmin):
 
     list_display = (
         'id',

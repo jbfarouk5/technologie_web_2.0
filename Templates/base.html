@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Cabinet médical{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'accounts/specialty-form.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Aller au contenu</a>
+    <header class="site-header">
+        <a class="brand" href="{% url 'listSpecialties' %}"><span class="brand-mark" aria-hidden="true">&#10010;</span><span>Cabinet<span class="brand-accent"> médical</span><small>ESPACE DE GESTION</small></span></a>
+        <nav class="main-nav" aria-label="Navigation principale">
+            {% block navigation %}
+            <a class="nav-link {% if request.resolver_match.url_name == 'listSpecialties' or request.resolver_match.url_name == 'listSpecialtiesFBV' %}is-active{% endif %}" href="{% url 'listSpecialties' %}">Spécialités</a>
+            <a class="nav-add" href="{% url 'createSpecialty' %}"><span aria-hidden="true">&#65291;</span> Ajouter une spécialité</a>
+            {% if user.is_authenticated %}
+                <form class="logout-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-session" type="submit">Déconnexion</button></form>
+            {% else %}
+                <a class="nav-session" href="{% url 'login' %}">Connexion</a>
+            {% endif %}
+            {% endblock %}
+        </nav>
+    </header>
+    <main id="main-content" class="page-shell">{% block content %}{% endblock %}</main>
+    <footer class="site-footer"><span>Cabinet médical</span><span>Une organisation claire, au service du soin.</span></footer>
+    <dialog class="delete-dialog" id="delete-dialog" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-description">
+        <span class="icon-tile danger-tile" aria-hidden="true">!</span>
+        <h2 id="delete-dialog-title">Est-ce que vous voulez vraiment supprimer cette spécialité ?</h2>
+        <p class="delete-name" id="delete-dialog-name"></p>
+        <p id="delete-dialog-description">Cette action est définitive et retirera aussi les associations avec les médecins. Leurs comptes seront conservés.</p>
+        <form method="post" id="delete-dialog-form">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button class="button button-secondary" id="delete-dialog-cancel" type="button" autofocus>Non, annuler</button>
+                <button class="button button-danger" type="submit">Oui, supprimer</button>
+            </div>
+        </form>
+    </dialog>
+    <script src="{% static 'accounts/specialty-delete.js' %}" defer></script>
+</body>
+</html>
